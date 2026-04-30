@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSlot Pro | Login Register</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="left-panel">
+      <div class="brand">✚ MediSlot Pro</div>
+      <h1>Smart Patient Scheduling System</h1>
+      <p>
+        Login as Patient, Doctor or Admin and manage hospital appointments,
+        doctor availability and emergency priority scheduling.
+      </p>
+
+      <div class="info-box">
+        <h3>Why MediSlot Pro?</h3>
+        <ul>
+          <li>✔ Fast appointment booking</li>
+          <li>✔ Doctor availability management</li>
+          <li>✔ Emergency priority queue</li>
+          <li>✔ Admin control dashboard</li>
+          <li>✔ Forgot / Reset password system</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right-panel">
+
+      <div class="role-box">
+        <h2>Select Your Role</h2>
+        <div class="roles">
+          <button class="role active" onclick="selectRole('Patient', this)">👤 Patient</button>
+          <button class="role" onclick="selectRole('Doctor', this)">👨‍⚕️ Doctor</button>
+          <button class="role" onclick="selectRole('Admin', this)">🛡 Admin</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="tabs">
+          <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+          <button id="registerTab" onclick="showRegister()">Register</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form active-form">
+          <h2><span id="loginRole">Patient</span> Login</h2>
+
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required />
+
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+
+          <button type="submit" class="main-btn">Login Now</button>
+
+          <p class="forgot-link">
+            <span onclick="showForgot()">Forgot Password?</span>
+          </p>
+
+          <p class="switch-text">
+            New user? <span onclick="showRegister()">Create account</span>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="form">
+          <h2><span id="registerRole">Patient</span> Register</h2>
+
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Enter full name" required />
+
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="Enter email" required />
+
+          <label>Phone Number</label>
+          <input type="text" id="regPhone" placeholder="Enter phone number" required />
+
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Create password" required />
+
+          <button type="submit" class="main-btn">Create Account</button>
+
+          <p class="switch-text">
+            Already registered? <span onclick="showLogin()">Login here</span>
+          </p>
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <form id="forgotForm" class="form">
+          <h2><span id="forgotRole">Patient</span> Forgot Password</h2>
+
+          <label>Email Address</label>
+          <input type="email" id="forgotEmail" placeholder="Enter registered email" required />
+
+          <button type="submit" class="main-btn">Verify Email</button>
+
+          <p class="switch-text">
+            Remember password? <span onclick="showLogin()">Back to Login</span>
+          </p>
+        </form>
+
+        <!-- RESET PASSWORD FORM -->
+        <form id="resetForm" class="form">
+          <h2>Reset Password</h2>
+
+          <label>Verified Email</label>
+          <input type="email" id="resetEmail" readonly />
+
+          <label>New Password</label>
+          <input type="password" id="newPassword" placeholder="Enter new password" required />
+
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm new password" required />
+
+          <button type="submit" class="main-btn">Reset Password</button>
+
+          <p class="switch-text">
+            Back to <span onclick="showLogin()">Login</span>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://127.0.0.1:5000/api/auth";
+    let selectedRole = "Patient";
+    let verifiedResetRole = "";
+    let verifiedResetEmail = "";
+
+    function selectRole(role, button) {
+      selectedRole = role;
+
+      document.querySelectorAll(".role").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      document.getElementById("loginRole").innerText = role;
+      document.getElementById("registerRole").innerText = role;
+      document.getElementById("forgotRole").innerText = role;
+    }
+
+    function hideAllForms() {
+      document.getElementById("loginForm").classList.remove("active-form");
+      document.getElementById("registerForm").classList.remove("active-form");
+      document.getElementById("forgotForm").classList.remove("active-form");
+      document.getElementById("resetForm").classList.remove("active-form");
+    }
+
+    function showLogin() {
+      hideAllForms();
+      document.getElementById("loginForm").classList.add("active-form");
+
+      document.getElementById("loginTab").classList.add("active");
+      document.getElementById("registerTab").classList.remove("active");
+    }
+
+    function showRegister() {
+      hideAllForms();
+      document.getElementById("registerForm").classList.add("active-form");
+
+      document.getElementById("registerTab").classList.add("active");
+      document.getElementById("loginTab").classList.remove("active");
+    }
+
+    function showForgot() {
+      hideAllForms();
+      document.getElementById("forgotForm").classList.add("active-form");
+
+      document.getElementById("loginTab").classList.remove("active");
+      document.getElementById("registerTab").classList.remove("active");
+    }
+
+    function showReset(email, role) {
+      hideAllForms();
+
+      verifiedResetEmail = email;
+      verifiedResetRole = role;
+
+      document.getElementById("resetEmail").value = email;
+      document.getElementById("resetForm").classList.add("active-form");
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const userData = {
+        name: document.getElementById("regName").value,
+        email: document.getElementById("regEmail").value,
+        phone: document.getElementById("regPhone").value,
+        password: document.getElementById("regPassword").value,
+        role: selectedRole
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData)
+        });
+
+        const data = await res.json();
+        alert(data.message || data.error);
+
+        if (data.message === "Registration successful") {
+          document.getElementById("registerForm").reset();
+          showLogin();
+        }
+      } catch (error) {
+        alert("Backend connection failed");
+        console.log(error);
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const loginData = {
+        email: document.getElementById("loginEmail").value,
+        password: document.getElementById("loginPassword").value,
+        role: selectedRole
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(loginData)
+        });
+
+        const data = await res.json();
+
+        if (data.message !== "Login successful") {
+          alert(data.message || data.error);
+          return;
+        }
+
+        localStorage.setItem("medislotUser", JSON.stringify(data.user));
+        localStorage.setItem("medislotToken", data.token);
+
+        if (data.user.role === "Patient") {
+          window.location.href = "patient-dashboard.html";
+        } else if (data.user.role === "Doctor") {
+          window.location.href = "doctor-dashboard.html";
+        } else {
+          window.location.href = "admin-dashboard.html";
+        }
+
+      } catch (error) {
+        alert("Backend connection failed");
+        console.log(error);
+      }
+    });
+
+    document.getElementById("forgotForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const forgotData = {
+        email: document.getElementById("forgotEmail").value,
+        role: selectedRole
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/forgot-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(forgotData)
+        });
+
+        const data = await res.json();
+        alert(data.message || data.error);
+
+        if (data.message === "User verified. You can reset password now.") {
+          showReset(data.email, data.role);
+        }
+      } catch (error) {
+        alert("Backend connection failed");
+        console.log(error);
+      }
+    });
+
+    document.getElementById("resetForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (newPassword !== confirmPassword) {
+        alert("Password and Confirm Password do not match");
+        return;
+      }
+
+      if (newPassword.length < 4) {
+        alert("Password must be at least 4 characters");
+        return;
+      }
+
+      const resetData = {
+        email: verifiedResetEmail,
+        role: verifiedResetRole,
+        newPassword: newPassword
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(resetData)
+        });
+
+        const data = await res.json();
+        alert(data.message || data.error);
+
+        if (data.message === "Password reset successfully") {
+          document.getElementById("resetForm").reset();
+          showLogin();
+        }
+      } catch (error) {
+        alert("Backend connection failed");
+        console.log(error);
+      }
+    });
+  </script>
+
+</body>
+</html>

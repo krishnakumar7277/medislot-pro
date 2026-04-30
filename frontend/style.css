@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4f9ff;
+  color: #172033;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  height: 86px;
+  padding: 0 72px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 42, 99, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: #0a5bd7;
+  display: flex;
+  align-items: center;
+}
+
+.logo span {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #0a5bd7, #0891b2);
+  color: white;
+  border-radius: 14px;
+  margin-right: 12px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 25px rgba(10, 91, 215, 0.25);
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #334155;
+  margin: 0 18px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.navbar nav a:hover {
+  color: #0a5bd7;
+}
+
+.nav-buttons button,
+.hero-buttons button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.nav-buttons button:first-child {
+  background: #eef5ff;
+  color: #0a5bd7;
+}
+
+.nav-buttons button:last-child,
+.hero-buttons button:first-child {
+  background: linear-gradient(135deg, #0a5bd7, #0077ff);
+  color: white;
+  margin-left: 10px;
+  box-shadow: 0 12px 28px rgba(10, 91, 215, 0.25);
+}
+
+.nav-buttons button:hover,
+.hero-buttons button:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO */
+.hero {
+  min-height: 720px;
+  padding: 85px 72px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 60px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(10, 91, 215, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 25%, rgba(8, 145, 178, 0.13), transparent 35%),
+    linear-gradient(135deg, #f4f9ff, #eef6ff);
+}
+
+.tagline {
+  display: inline-block;
+  background: #e7f1ff;
+  color: #0a5bd7;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 66px;
+  line-height: 1.08;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.hero h1 span {
+  color: #0a5bd7;
+}
+
+.description {
+  font-size: 18px;
+  color: #5d6b82;
+  line-height: 1.8;
+  width: 92%;
+  margin-bottom: 32px;
+}
+
+.hero-buttons .outline,
+.hero-buttons button:nth-child(2) {
+  background: white;
+  color: #0a5bd7;
+  border: 2px solid #dbeafe;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.stats div {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 42, 99, 0.08);
+  border: 1px solid #e2ecff;
+  min-width: 170px;
+}
+
+.stats h3 {
+  color: #0a5bd7;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.stats p {
+  color: #637083;
+  margin-top: 5px;
+}
+
+/* HERO RIGHT CARD */
+.hero-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  padding: 38px;
+  border-radius: 34px;
+  box-shadow: 0 28px 70px rgba(0, 42, 99, 0.14);
+  border: 1px solid #e2ecff;
+  position: relative;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  background: #dbeafe;
+  border-radius: 50%;
+  top: -35px;
+  right: -35px;
+  z-index: -1;
+}
+
+.doctor-card {
+  background: white;
+  text-align: center;
+  padding: 45px 35px;
+  border-radius: 28px;
+  margin-bottom: 24px;
+  box-shadow: inset 0 0 0 1px #edf4ff;
+}
+
+.doctor-img {
+  font-size: 95px;
+  margin-bottom: 12px;
+}
+
+.doctor-card h3 {
+  font-size: 27px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.doctor-card p {
+  color: #617084;
+  margin-bottom: 16px;
+}
+
+.doctor-card span {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.appointment-box {
+  background: linear-gradient(135deg, #0a5bd7, #0756c9);
+  color: white;
+  padding: 32px;
+  border-radius: 26px;
+  box-shadow: 0 16px 35px rgba(10, 91, 215, 0.25);
+}
+
+.appointment-box h4 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.appointment-box p {
+  margin: 10px 0;
+}
+
+/* COMMON SECTION */
+.features {
+  padding: 85px 72px;
+  background: #f4f9ff;
+}
+
+/* DOCTOR SECTION FIX */
+#doctors {
+  display: block;
+}
+
+#doctors h2,
+#about h2,
+#contact h2 {
+  font-size: 34px;
+  color: #0f172a;
+  margin-bottom: 32px;
+  text-align: center;
+  font-weight: 900;
+}
+
+#doctorList {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px !important;
+  justify-content: initial !important;
+}
+
+/* SERVICES SECTION */
+#services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: white;
+  padding: 32px;
+  border-radius: 26px;
+  box-shadow: 0 18px 40px rgba(0, 42, 99, 0.08);
+  border: 1px solid #e2ecff;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #93c5fd;
+}
+
+.feature-card h3 {
+  color: #0a5bd7;
+  margin-bottom: 12px;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.feature-card p {
+  color: #637083;
+  line-height: 1.7;
+}
+
+/* ABOUT CONTACT */
+#about,
+#contact {
+  display: block;
+  text-align: center;
+  padding-top: 60px;
+}
+
+#about p,
+#contact p {
+  font-size: 17px;
+  color: #475569;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  #doctorList,
+  #services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .navbar nav {
+    display: none;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .hero {
+    padding: 45px 22px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .description {
+    width: 100%;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .features {
+    padding: 45px 22px;
+  }
+
+  #doctorList,
+  #services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: 24px;
+  }
+}
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.7s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== BUTTON RIPPLE EFFECT ===== */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+button:active::after {
+  width: 300px;
+  height: 300px;
+  transition: 0.4s;
+}
+
+/* ===== GLASS NAVBAR ===== */
+.navbar {
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.75);
+}
+
+/* ===== CARD HOVER 3D ===== */
+.feature-card, .doctor-card {
+  transition: 0.4s;
+}
+
+.feature-card:hover, .doctor-card:hover {
+  transform: rotateX(5deg) rotateY(5deg) scale(1.03);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+/* ===== GLOW BUTTON ===== */
+.hero-buttons button:first-child {
+  box-shadow: 0 0 20px rgba(10,91,215,0.4);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0a5bd7;
+  border-radius: 10px;
+}

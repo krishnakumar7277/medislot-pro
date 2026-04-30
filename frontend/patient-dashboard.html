@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSlot Pro | Patient Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>✚ MediSlot</h2>
+
+    <a class="active" onclick="scrollToSection('dashboardSection')">Dashboard</a>
+    <a onclick="scrollToSection('bookSection')">Book Appointment</a>
+    <a onclick="scrollToSection('appointmentSection')">My Appointments</a>
+    <a onclick="scrollToSection('bookSection')">Doctors</a>
+    <a onclick="scrollToSection('notificationSection')">Notifications</a>
+    <a onclick="scrollToSection('profileSection')">Profile</a>
+    <a onclick="logout()">Logout</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Patient Dashboard</h1>
+        <p>Welcome back, <span id="patientName">Patient</span></p>
+      </div>
+
+      <button onclick="scrollToSection('bookSection')">
+        + Book Appointment
+      </button>
+    </header>
+
+    <section class="cards" id="dashboardSection">
+      <div class="card">
+        <h3>Total Appointments</h3>
+        <h2 id="patientTotal">0</h2>
+        <p>All bookings</p>
+      </div>
+
+      <div class="card">
+        <h3>Upcoming</h3>
+        <h2 id="patientUpcoming">0</h2>
+        <p>Confirmed visits</p>
+      </div>
+
+      <div class="card">
+        <h3>Completed</h3>
+        <h2 id="patientCompleted">0</h2>
+        <p>Past appointments</p>
+      </div>
+
+      <div class="card emergency">
+        <h3>Emergency Queue</h3>
+        <h2 id="patientEmergency">0</h2>
+        <p>Priority scheduling</p>
+      </div>
+    </section>
+
+    <section class="content-grid">
+
+      <div class="panel" id="profileSection">
+        <h2>My Profile</h2>
+
+        <div class="appointment">
+          <div>
+            <h3 id="profileName">Loading...</h3>
+            <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+            <p><strong>Role:</strong> <span id="profileRole">Patient</span></p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+      </div>
+
+      <div class="panel" id="notificationSection">
+        <h2>Notifications</h2>
+
+        <div id="notificationList">
+          <p>Loading notifications...</p>
+        </div>
+      </div>
+
+      <div class="panel" id="bookSection">
+        <h2>Book New Appointment</h2>
+
+        <form class="booking-form" id="appointmentForm">
+          <label>Select Department</label>
+          <select id="department">
+            <option>Loading departments...</option>
+          </select>
+
+          <label>Select Doctor</label>
+          <select id="doctor">
+            <option>Loading doctors...</option>
+          </select>
+
+          <label>Appointment Date</label>
+          <input type="date" id="date" required />
+
+          <label>Time Slot</label>
+          <select id="time">
+            <option>Select available slot</option>
+          </select>
+
+          <label>Priority Type</label>
+          <select id="priority">
+            <option>Normal</option>
+            <option>Emergency</option>
+          </select>
+
+          <button type="submit">Confirm Appointment</button>
+        </form>
+      </div>
+
+      <div class="panel" id="appointmentSection">
+        <h2>Upcoming Appointments</h2>
+
+        <div id="appointmentList">
+          <p>Loading appointments...</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="common.js"></script>
+  <script>
+    protectPage("Patient");
+  </script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

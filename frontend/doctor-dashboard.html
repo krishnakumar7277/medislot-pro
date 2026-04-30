@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSlot Pro | Doctor Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>✚ MediSlot</h2>
+
+    <a class="active" onclick="scrollToSection('dashboardSection')">Dashboard</a>
+    <a onclick="scrollToSection('queueSection')">Today Appointments</a>
+    <a onclick="scrollToSection('queueSection')">Patient Queue</a>
+    <a onclick="scrollToSection('availabilitySection')">Availability</a>
+    <a onclick="scrollToSection('queueSection')">Patient Records</a>
+
+    <!-- ❌ alert हटाया -->
+    <!-- ✅ profile section connect -->
+    <a onclick="scrollToSection('profileSection')">Profile</a>
+
+    <a onclick="logout()">Logout</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Doctor Dashboard</h1>
+        <p>Welcome, <span id="doctorName">Doctor</span></p>
+      </div>
+
+      <button onclick="scrollToSection('availabilitySection')">
+        Update Availability
+      </button>
+    </header>
+
+    <!-- CARDS -->
+    <section class="cards" id="dashboardSection">
+      <div class="card">
+        <h3>Today Appointments</h3>
+        <h2 id="doctorToday">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Waiting Queue</h3>
+        <h2 id="doctorWaiting">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Completed</h3>
+        <h2 id="doctorCompleted">0</h2>
+      </div>
+
+      <div class="card emergency">
+        <h3>Emergency Cases</h3>
+        <h2 id="doctorEmergency">0</h2>
+      </div>
+    </section>
+
+    <section class="content-grid">
+
+      <!-- ✅ PROFILE SECTION (NEW) -->
+      <div class="panel" id="profileSection">
+        <h2>My Profile</h2>
+
+        <div class="appointment">
+          <div>
+            <h3 id="profileName">Loading...</h3>
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+            <p><strong>Role:</strong> Doctor</p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+      </div>
+
+      <!-- QUEUE -->
+      <div class="panel" id="queueSection">
+        <h2>Today's Patient Queue</h2>
+
+        <div id="doctorAppointmentList">
+          <p>Loading appointments...</p>
+        </div>
+      </div>
+
+      <!-- AVAILABILITY -->
+      <div class="panel" id="availabilitySection">
+        <h2>Availability Status</h2>
+
+        <form class="booking-form" id="availabilityForm">
+          <label>Date</label>
+          <input type="date" id="availableDate" required />
+
+          <label>Start Time</label>
+          <input type="time" id="startTime" required />
+
+          <label>End Time</label>
+          <input type="time" id="endTime" required />
+
+          <label>Slot Duration</label>
+          <select id="slotDuration">
+            <option>15</option>
+            <option>30</option>
+            <option>45</option>
+          </select>
+
+          <button type="submit">Save Availability</button>
+        </form>
+
+        <div id="availabilityList"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="common.js"></script>
+  <script>
+    protectPage("Doctor");
+  </script>
+
+  <script src="doctor-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSlot Pro | Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>✚ MediSlot</h2>
+    <a class="active" onclick="scrollToSection('dashboardSection')">Dashboard</a>
+    <a onclick="scrollToSection('doctorSection')">Manage Doctors</a>
+    <a onclick="scrollToSection('appointmentSection')">Manage Patients</a>
+    <a onclick="scrollToSection('appointmentSection')">Appointments</a>
+    <a onclick="scrollToSection('departmentSection')">Departments</a>
+    <a onclick="scrollToSection('reportSection')">Reports</a>
+    <a onclick="logout()">Logout</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Hospital appointment control panel</p>
+      </div>
+      <button onclick="scrollToSection('doctorSection')">+ Add Doctor</button>
+    </header>
+
+    <section class="cards" id="dashboardSection">
+      <div class="card">
+        <h3>Total Appointments</h3>
+        <h2 id="totalAppointments">0</h2>
+        <p>All bookings</p>
+      </div>
+
+      <div class="card">
+        <h3>Confirmed</h3>
+        <h2 id="confirmedAppointments">0</h2>
+        <p>Approved slots</p>
+      </div>
+
+      <div class="card">
+        <h3>Pending/Waiting</h3>
+        <h2 id="pendingAppointments">0</h2>
+        <p>Waiting cases</p>
+      </div>
+
+      <div class="card emergency">
+        <h3>Emergency Cases</h3>
+        <h2 id="emergencyAppointments">0</h2>
+        <p>Priority queue</p>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel" id="appointmentSection">
+        <h2>Appointment Management</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+          <input 
+            type="text" 
+            id="appointmentSearch" 
+            placeholder="Search patient, doctor, department..." 
+            style="padding:13px;border:2px solid #dbeafe;border-radius:12px;outline:none;"
+          />
+
+          <select 
+            id="statusFilter" 
+            style="padding:13px;border:2px solid #dbeafe;border-radius:12px;outline:none;"
+          >
+            <option value="All">All Status</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Emergency">Emergency</option>
+          </select>
+        </div>
+        <div id="adminAppointmentList">
+          <p>Loading appointments...</p>
+        </div>
+      </div>
+
+      <div class="panel" id="doctorSection">
+        <h2>Add / Manage Doctor</h2>
+
+        <form class="booking-form" id="doctorForm">
+          <label>Doctor Name</label>
+          <input type="text" id="doctorNameInput" placeholder="Enter doctor name" required />
+
+          <label>Department</label>
+          <select id="doctorDepartment">
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Orthopedic</option>
+            <option>General Physician</option>
+            <option>Dermatology</option>
+            <option>Pediatrics</option>
+          </select>
+
+          <label>Email</label>
+          <input type="email" id="doctorEmail" placeholder="doctor@example.com" required />
+
+          <label>Available Time</label>
+          <input type="text" id="doctorTime" placeholder="10:00 AM - 04:00 PM" required />
+
+          <button type="submit">Save Doctor</button>
+        </form>
+
+        <div id="doctorList" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel" id="departmentSection">
+        <h2>Hospital Departments</h2>
+
+        <div class="appointment">
+          <div>
+            <h3>Cardiology</h3>
+            <p>Heart specialist department</p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>Neurology</h3>
+            <p>Brain and nervous system department</p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>Orthopedic</h3>
+            <p>Bone and joint care department</p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>General Physician</h3>
+            <p>General health checkup department</p>
+          </div>
+          <span class="confirmed">Active</span>
+        </div>
+      </div>
+
+      <div class="panel" id="reportSection">
+        <h2>Reports Summary</h2>
+
+        <div class="appointment">
+          <div>
+            <h3>Total Appointments</h3>
+            <p id="reportTotal">0 bookings recorded</p>
+          </div>
+          <span class="confirmed">Report</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>Confirmed Appointments</h3>
+            <p id="reportConfirmed">0 confirmed slots</p>
+          </div>
+          <span class="confirmed">Report</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>Emergency Cases</h3>
+            <p id="reportEmergency">0 priority cases</p>
+          </div>
+          <span class="emergency-tag">Priority</span>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h3>System Status</h3>
+            <p>MongoDB connected, appointments and doctors managed dynamically.</p>
+          </div>
+          <span class="confirmed">Online</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="admin-dashboard.js"></script>
+  
+</body>
+<script src="common.js"></script>
+<script>
+  protectPage("Admin");
+</script>
+</html>
